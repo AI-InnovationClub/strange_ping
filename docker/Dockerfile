@@ -11,6 +11,10 @@ COPY index.php /var/www/html/
 # 复制flag到/目录
 COPY flag/ /flag
 
+# 复制入口点脚本
+COPY docker/entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
+
 # 设置工作目录
 WORKDIR /var/www/html
 
@@ -25,5 +29,5 @@ RUN chown -R www-data:www-data /var/www/html
 # 暴露端口
 EXPOSE 80
 
-# 启动Apache服务
-CMD ["apache2ctl", "-D", "FOREGROUND"]
+# 使用自定义入口点
+ENTRYPOINT ["/entrypoint.sh"]
